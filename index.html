@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1530">
 <title>♥︎ Dear, Grace. ♥︎</title>
-<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="https://dear-grace.jymer1102.com/favicon.png">
+<meta name="description" content="Happy one month, Grace — thirty days, and counting.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="https://dear-grace.jymer1102.com/images/favicon.png">
 
 <!-- Messaging & Social Link Preview -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dear-grace.jymer1102.com/">
 <meta property="og:title" content="♥︎ Dear, Grace. ♥︎">
 <meta property="og:description" content="thirty days, and counting">
-<meta property="og:image" content="https://dear-grace.jymer1102.com/social-card.png">
+<meta property="og:image" content="https://dear-grace.jymer1102.com/images/social-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +23,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="♥︎ Dear, Grace. ♥︎">
 <meta name="twitter:description" content="thirty days, and counting">
-<meta name="twitter:image" content="https://dear-grace.jymer1102.com/social-card.png">
+<meta name="twitter:image" content="https://dear-grace.jymer1102.com/images/social-card.png">
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/vara@1.4.0/lib/vara.min.js" as="script">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/akzhy/Vara@master/fonts/Satisfy/SatisfySL.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
@@ -103,6 +108,19 @@
   .scroll-cue { position: absolute; bottom: calc(1.4rem + env(safe-area-inset-bottom)); left: 50%; width: 26px; height: 26px; margin-left: -13px; color: var(--dusty); animation: bob 2.2s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(8px); } }
 
+  /* ---------- together timer (round counters) ---------- */
+  .together { margin-top: 1.4rem; text-align: center; position: relative; z-index: 2; }
+  .together .t-label { font-style: italic; color: var(--dusty); font-size: clamp(.95rem, 3.6vw, 1.1rem); letter-spacing: .08em; }
+  .timer { display: flex; justify-content: center; gap: clamp(.7rem, 4vw, 1.6rem); margin-top: .7rem; }
+  .unit { display: flex; flex-direction: column; align-items: center; }
+  .ring { position: relative; width: clamp(58px, 16vw, 82px); aspect-ratio: 1; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .trk { fill: rgba(19, 34, 74, .55); stroke: rgba(143, 168, 207, .25); stroke-width: 6; }
+  .ring .bar { fill: none; stroke: #c9d8f0; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+  .ring b { position: relative; font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(1.3rem, 5.4vw, 1.85rem); line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .unit > span { margin-top: .35rem; font-style: italic; font-size: clamp(.8rem, 3vw, .95rem); color: var(--dusty); letter-spacing: .05em; }
+  @media (prefers-reduced-motion: reduce) { .ring .bar { transition: none; } }
+
   /* ---------- divider ---------- */
   .divider { display: flex; align-items: center; justify-content: center; gap: 1rem; max-width: 520px; margin: 0 auto 2.5rem; color: var(--dusty); }
   .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--dusty-deep), transparent); }
@@ -157,6 +175,11 @@
   .fb span { display: block; clip-path: inset(0 100% 0 0); }
   .fb span.gap { margin-top: .8em; }
   .no-vara > .fb { display: block; }
+  #heroHand.pending svg, #poemHand.pending svg { opacity: 0; }
+  #heroHand svg path, #poemHand svg path { stroke-linecap: round; stroke-linejoin: round; }
+  #heroHand svg, #poemHand svg { will-change: transform; }   /* own layer: pen repaints stay small and cheap */
+  .deco, .hero-flowers .bouquet-big { will-change: transform; }
+  #hearts .fh { will-change: transform, opacity; }
   .no-vara.in > .fb span { animation: write 1.2s ease forwards; animation-delay: calc(var(--i) * 1s); }
   @keyframes write { to { clip-path: inset(0 0 0 0); } }
   .poem-heart { width: 30px; height: 30px; margin: 1.4rem auto 0; color: #35609f; opacity: 0; transform: scale(.5); transition: opacity 1.2s ease, transform 1.2s ease; }
@@ -169,6 +192,10 @@
   /* ---------- mobile ---------- */
   @media (max-width: 640px) {
     section { padding: 4rem 1rem; }
+    .hero > .deco:nth-child(1) { width: 60px !important; height: 78px !important; top: 1.5% !important; left: 1% !important; }
+    .hero > .deco:nth-child(2) { width: 54px !important; height: 70px !important; top: 21% !important; right: 2% !important; }
+    .hero > .deco:nth-child(3) { width: 52px !important; height: 68px !important; left: 2% !important; bottom: 2% !important; }
+    .hero > .deco:nth-child(4) { width: 56px !important; height: 73px !important; right: 2% !important; bottom: 2% !important; }
     .hero-flowers { flex-wrap: wrap; gap: 1rem 3.5rem; }
     .hero-flowers .bouquet-big { order: 1; width: 96px; }
     #heroHand { order: 2; flex: 1 1 100%; }
@@ -180,6 +207,7 @@
     .poem-card .deco { transform-origin: center; }
     .poem-card .deco.sm { width: 62px !important; height: 81px !important; }
   }
+  @media (max-width: 340px) { .hero > .deco:nth-child(3), .hero > .deco:nth-child(4) { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -191,6 +219,7 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='32' height='32'%3E%3Cpath fill='%238fd6ff' stroke='%235d7bad' stroke-width='1' stroke-linejoin='round' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 16 16, auto;
   }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -236,10 +265,10 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <svg class="deco" style="width:98px;height:127px;top:4%;left:3%;--r:-14deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
-  <svg class="deco" style="width:78px;height:102px;top:12%;right:4%;--r:12deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
-  <svg class="deco" style="width:70px;height:91px;bottom:16%;left:5%;--r:8deg" viewBox="0 0 100 130"><use href="#lily"/></svg>
-  <svg class="deco" style="width:90px;height:116px;bottom:12%;right:5%;--r:-10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:98px;height:127px;top:4%;left:3%;--r:-14deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:78px;height:102px;top:12%;right:4%;--r:12deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:70px;height:91px;bottom:16%;left:5%;--r:8deg" viewBox="0 0 100 130"><use href="#lily"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:90px;height:116px;bottom:12%;right:5%;--r:-10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
 
   <div class="hero-dates reveal">
     <span class="date-main">December&nbsp;13, 2026</span>
@@ -258,46 +287,55 @@
     <svg class="pulse"><use href="#heart"/></svg>
   </div>
   <p class="sub">thirty days, and counting</p>
+
+  <div class="together reveal" style="--d:.3s">
+    <p class="t-label">together for</p>
+    <div class="timer" role="timer" aria-live="off">
+      <div class="unit"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="bar" id="tMonthsR" cx="50" cy="50" r="44"/></svg><b id="tMonths">0</b></div><span id="tMonthsL">months</span></div>
+      <div class="unit"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="bar" id="tDaysR" cx="50" cy="50" r="44"/></svg><b id="tDays">0</b></div><span id="tDaysL">days</span></div>
+      <div class="unit"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="bar" id="tWeeksR" cx="50" cy="50" r="44"/></svg><b id="tWeeks">0</b></div><span id="tWeeksL">weeks</span></div>
+    </div>
+  </div>
   <svg class="scroll-cue" aria-hidden="true"><use href="#chev"/></svg>
 </section>
 
 <!-- ============ GALLERY ============ -->
 <section class="gallery" id="gallery">
-  <svg class="deco" style="width:84px;height:109px;top:2%;left:-4px;--r:-10deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
-  <svg class="deco" style="width:73px;height:95px;top:34%;right:-6px;--r:10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
-  <svg class="deco" style="width:84px;height:109px;bottom:2%;left:-4px;--r:6deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:84px;height:109px;top:2%;left:-4px;--r:-10deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:73px;height:95px;top:34%;right:-6px;--r:10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
+  <svg aria-hidden="true" class="deco" style="width:84px;height:109px;bottom:2%;left:-4px;--r:6deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
 
-  <div class="divider reveal"><svg class="r" viewBox="0 0 100 130"><use href="#peony"/></svg><svg class="h pulse"><use href="#heart"/></svg><svg class="r" viewBox="0 0 100 130"><use href="#lily"/></svg></div>
+  <div class="divider reveal"><svg aria-hidden="true" class="r" viewBox="0 0 100 130"><use href="#peony"/></svg><svg aria-hidden="true" class="h pulse"><use href="#heart"/></svg><svg aria-hidden="true" class="r" viewBox="0 0 100 130"><use href="#lily"/></svg></div>
   <h2 class="title reveal">Our First Month</h2>
   <p class="lede reveal" style="--d:.15s">A little scrapbook of the moments so far</p>
 
   <div class="grid">
-    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="first-game.png" alt="First Game" loading="lazy"></div><figcaption>First Game</figcaption></figure></div>
-    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="blackout.png" alt="Blackout" loading="lazy"></div><figcaption>Blackout</figcaption></figure></div>
-    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="twins.png" alt="Twins" loading="lazy"></div><figcaption>Twins</figcaption></figure></div>
+    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="images/first-game.jpg" decoding="async" alt="First Game" loading="lazy"></div><figcaption>First Game</figcaption></figure></div>
+    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="images/blackout.jpg" decoding="async" alt="Blackout" loading="lazy"></div><figcaption>Blackout</figcaption></figure></div>
+    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="images/twins.jpg" decoding="async" alt="Twins" loading="lazy"></div><figcaption>Twins</figcaption></figure></div>
     
-    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="ski-night.png" alt="Ski Night" loading="lazy"></div><figcaption>Ski Night</figcaption></figure></div>
-    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="cuddling.png" alt="Cuddling" loading="lazy"></div><figcaption>Cuddling</figcaption></figure></div>
-    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="dollywood.png" alt="Dollywood" loading="lazy"></div><figcaption>Dollywood</figcaption></figure></div>
+    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="images/ski-night.jpg" decoding="async" alt="Ski Night" loading="lazy"></div><figcaption>Ski Night</figcaption></figure></div>
+    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="images/cuddling.jpg" decoding="async" alt="Cuddling" loading="lazy"></div><figcaption>Cuddling</figcaption></figure></div>
+    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="images/dollywood.jpg" decoding="async" alt="Dollywood" loading="lazy"></div><figcaption>Dollywood</figcaption></figure></div>
     
-    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="lights.png" alt="Lights" loading="lazy"></div><figcaption>Lights</figcaption></figure></div>
-    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="bowling.png" alt="Bowling" loading="lazy"></div><figcaption>Bowling</figcaption></figure></div>
-    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="arcade.png" alt="Arcade" loading="lazy"></div><figcaption>Arcade</figcaption></figure></div>
-
-    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="movie-night.png" alt="Movie Night" loading="lazy"></div><figcaption>Movie Night</figcaption></figure></div>
+    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="images/lights.jpg" decoding="async" alt="Lights" loading="lazy"></div><figcaption>Lights</figcaption></figure></div>
+    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="images/bowling.jpg" decoding="async" alt="Bowling" loading="lazy"></div><figcaption>Bowling</figcaption></figure></div>
+    <div class="cell reveal"><figure class="instax"><div class="photo"><img src="images/arcade.jpg" decoding="async" alt="Arcade" loading="lazy"></div><figcaption>Arcade</figcaption></figure></div>
+    <div class="cell reveal" style="--d:.15s"><figure class="instax"><div class="photo"><img src="images/movie-night.jpg" decoding="async" alt="Movie Night" loading="lazy"></div><figcaption>Movie Night</figcaption></figure></div>
   </div>
 
   <p class="gallery-outro reveal" style="--d:.25s">and so many more to come...</p>
 </section>
+
 <!-- ============ POEM ============ -->
 <section class="poem-section" id="poem">
-  <div class="divider reveal"><svg class="r" viewBox="0 0 100 130"><use href="#lily"/></svg><svg class="h pulse"><use href="#heart"/></svg><svg class="r" viewBox="0 0 100 130"><use href="#hydrangea"/></svg></div>
+  <div class="divider reveal"><svg aria-hidden="true" class="r" viewBox="0 0 100 130"><use href="#lily"/></svg><svg aria-hidden="true" class="h pulse"><use href="#heart"/></svg><svg aria-hidden="true" class="r" viewBox="0 0 100 130"><use href="#hydrangea"/></svg></div>
 
   <div class="poem-card reveal" id="poemCard">
-    <svg class="deco sm" style="width:98px;height:127px;top:-30px;left:-10px;--r:-16deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
-    <svg class="deco sm" style="width:98px;height:127px;top:-30px;right:-10px;--r:16deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
-    <svg class="deco sm" style="width:84px;height:109px;bottom:-26px;left:6%;--r:10deg" viewBox="0 0 100 130"><use href="#lily"/></svg>
-    <svg class="deco sm" style="width:84px;height:109px;bottom:-26px;right:6%;--r:-10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
+    <svg aria-hidden="true" class="deco sm" style="width:98px;height:127px;top:-30px;left:-10px;--r:-16deg" viewBox="0 0 100 130"><use href="#peony"/></svg>
+    <svg aria-hidden="true" class="deco sm" style="width:98px;height:127px;top:-30px;right:-10px;--r:16deg" viewBox="0 0 100 130"><use href="#hydrangea"/></svg>
+    <svg aria-hidden="true" class="deco sm" style="width:84px;height:109px;bottom:-26px;left:6%;--r:10deg" viewBox="0 0 100 130"><use href="#lily"/></svg>
+    <svg aria-hidden="true" class="deco sm" style="width:84px;height:109px;bottom:-26px;right:6%;--r:-10deg" viewBox="0 0 100 130"><use href="#babysbreath"/></svg>
 
     <h3>For Grace</h3>
     <div id="poemHand">
@@ -343,16 +381,10 @@
   document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
 
   /* ---------- Handwriting helpers ---------- */
-  function enableFallback(el) { el.classList.add("no-vara", "in"); }
+  const SMOOTH_PEN = true;   // set to false to go back to Vara's own line-by-line playback (the original behaviour)
+  const START_DELAY = 500;   // ms between the text coming into view and the pen touching down
 
-  function startVara(container, texts, props, height) {
-    container.style.height = height + "px";
-    if (typeof Vara === "undefined" || reduceMotion) { enableFallback(container); return; }
-    try { new Vara("#" + container.id, FONT, texts, props); }
-    catch (err) { enableFallback(container); return; }
-    // If the font file can't load (offline), fall back to a CSS "writing" reveal.
-    setTimeout(() => { if (!container.querySelector("svg path")) enableFallback(container); }, 4000);
-  }
+  function enableFallback(el) { el.classList.remove("pending"); el.classList.add("no-vara", "in"); }
 
   function wrap(text, max) {
     const lines = []; let cur = "";
@@ -364,17 +396,192 @@
     return lines;
   }
 
-  /* ---------- Hero title: draws on page load ---------- */
+  /* Vara draws the pen strokes (hidden, in the background). Once they exist we play them
+     back ourselves on ONE continuous clock, at one constant pen speed, so the writing flows
+     with no gaps or speed changes between letters and lines. Playback starts START_DELAY ms
+     after the reader actually reaches the spot. If anything about Vara looks unexpected
+     we fall back to the plain CSS writing effect. */
+  function makeWriter(container, texts, props, height) {
+    container.style.height = height + "px";
+    container.classList.add("pending");
+    const totalDur = texts.reduce((s, t) => s + t.duration, 0);
+    let state = "building", wanted = false, delayDone = false, started = false, doneCb = null, strokes = [];
+
+    function finish() { if (doneCb) doneCb(); }
+
+    function start() {
+      if (started || !wanted || !delayDone || state === "building") return;
+      started = true;
+      if (state === "classic") {
+        container.classList.remove("pending");
+        try {
+          new Vara("#" + container.id, FONT, texts, Object.assign({}, props, { autoAnimation: true, queued: true }));
+        } catch (err) { enableFallback(container); }
+        setTimeout(() => { if (!container.querySelector("svg path")) enableFallback(container); }, 4000);
+        setTimeout(finish, totalDur * 1.05);
+        return;
+      }
+      if (state === "fallback") { enableFallback(container); setTimeout(finish, 600); return; }
+      play();
+    }
+
+    function fail() {
+      if (state !== "building") return;
+      state = "fallback";
+      const svg = container.querySelector("svg");
+      if (svg) svg.remove();
+      start();
+    }
+
+    /* One constant pen speed for the whole text. The pen's travel between strokes (to the next
+       letter, an i-dot, a t-bar, the next line) is timed at that same speed, so tiny strokes
+       never flash by and the hand never pauses or rushes. */
+    function build(paths) {
+      const info = paths.map((p) => {
+        let L = 0, a = null, b = null;
+        try { L = p.getTotalLength(); a = p.getPointAtLength(0); b = p.getPointAtLength(L); } catch (e) {}
+        return { p: p, L: L, a: a, b: b, gap: 0, s: 0, d: 1 };
+      });
+      if (!info.length) return false;
+      const totalL = info.reduce((sum, o) => sum + o.L, 0) || 1;
+      const cap = totalL / info.length;   // a pen move never costs more than one average stroke (keeps line returns brief)
+      info.forEach((o, i) => {
+        const prev = info[i - 1];
+        if (prev && prev.b && o.a) o.gap = Math.min(cap, Math.hypot(o.a.x - prev.b.x, o.a.y - prev.b.y));
+      });
+      const speed = (totalL + info.reduce((sum, o) => sum + o.gap, 0)) / totalDur;   // px per ms
+      let t = 0;
+      info.forEach((o) => {
+        o.p.style.transition = "none";      // make sure nothing from Vara eases/lags our updates
+        o.p.style.animation = "none";
+        o.p.style.opacity = 1;
+        o.p.style.visibility = "hidden";    // hidden until its turn, so no stray round-cap dots
+        t += o.gap / speed;
+        o.s = t;
+        if (o.L > 0.5) {
+          o.p.style.strokeDasharray = o.L + " " + o.L;
+          o.p.style.strokeDashoffset = o.L;
+          o.d = o.L / speed;
+        }
+        t += o.d;
+      });
+      strokes = info;
+      return true;
+    }
+
+    /* A single requestAnimationFrame loop drives every stroke off one clock. The clock only moves
+       forward by a frame at a time (capped), so if the browser hiccups the pen simply carries on
+       from where it was instead of pausing and then rushing to catch up. */
+    function play() {
+      const n = strokes.length;
+      let i = 0, last = null, clock = 0;
+      function frame(now) {
+        if (last !== null) clock += Math.min(now - last, 50);
+        last = now;
+        const t = clock;
+        while (i < n && t >= strokes[i].s + strokes[i].d) {
+          const o = strokes[i++];
+          o.p.style.visibility = "visible";
+          o.p.style.strokeDashoffset = 0;
+        }
+        for (let j = i; j < n && strokes[j].s <= t; j++) {
+          const o = strokes[j];
+          o.p.style.visibility = "visible";
+          if (o.L > 0.5) o.p.style.strokeDashoffset = o.L * (1 - (t - o.s) / o.d);
+        }
+        if (i < n) requestAnimationFrame(frame); else finish();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function settle() {
+      let ok = false;
+      try { ok = build(Array.from(container.querySelectorAll("svg path"))); } catch (e) { ok = false; }
+      if (!ok) { fail(); return; }
+      container.classList.remove("pending");
+      state = "ready";
+      start();
+    }
+
+    if (typeof Vara === "undefined" || reduceMotion) { state = "fallback"; }
+    else if (!SMOOTH_PEN) { state = "classic"; }
+    else {
+      try {
+        // draw once, very quickly, just to get Vara to build the stroke paths
+        new Vara("#" + container.id, FONT,
+          texts.map((t) => Object.assign({}, t, { duration: 1, delay: 0 })),
+          Object.assign({}, props, { autoAnimation: true, queued: true }));
+        const t0 = Date.now(); let last = -1, stable = 0;
+        const poll = setInterval(() => {
+          const n = container.querySelectorAll("svg path").length;
+          stable = (n > 0 && n === last) ? stable + 1 : 0; last = n;
+          if (stable >= 6) { clearInterval(poll); settle(); }
+          else if (Date.now() - t0 > 6000) { clearInterval(poll); fail(); }
+        }, 40);
+      } catch (err) { state = "fallback"; }
+    }
+
+    return {
+      reach: function (cb) {
+        wanted = true; doneCb = cb || null;
+        setTimeout(() => { delayDone = true; start(); }, START_DELAY);
+      }
+    };
+  }
+
+  function whenSeen(el, cb, margin) {
+    const io = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting) { io.disconnect(); cb(); }
+    }, { threshold: 0.01, rootMargin: margin || "0px" });
+    io.observe(el);
+  }
+
+  /* ---------- Count-up rings (since November 13, 2026, local time) ---------- */
+  const START = new Date(2026, 10, 13, 0, 0, 0);
+  const CIRC = 2 * Math.PI * 44;
+  const DAY = 86400000;
+  const U = {};
+  [["mo", "tMonths", "month"], ["d", "tDays", "day"], ["w", "tWeeks", "week"]].forEach(([k, id, word]) => {
+    const bar = document.getElementById(id + "R");
+    bar.style.strokeDasharray = CIRC;
+    bar.style.strokeDashoffset = CIRC;
+    U[k] = { num: document.getElementById(id), label: document.getElementById(id + "L"), bar: bar, word: word };
+  });
+  function setU(k, n, frac) {
+    const u = U[k], txt = String(n);
+    if (u.num.textContent !== txt) {
+      u.num.textContent = txt;
+      u.label.textContent = u.word + (n === 1 ? "" : "s");
+    }
+    u.bar.style.strokeDashoffset = CIRC * (1 - Math.min(1, Math.max(0, frac)));
+  }
+  function tick() {
+    const now = new Date();
+    const ms = Math.max(0, now - START);
+    // whole calendar months since Nov 13, and how far through the current one
+    let mo = (now.getFullYear() - 2026) * 12 + (now.getMonth() - 10);
+    if (new Date(2026, 10 + mo, 13) > now) mo--;
+    mo = Math.max(0, mo);
+    const m0 = new Date(2026, 10 + mo, 13), m1 = new Date(2026, 11 + mo, 13);
+    setU("mo", mo, (now - m0) / (m1 - m0));
+    setU("d", Math.floor(ms / DAY), (ms % DAY) / DAY);
+    setU("w", Math.floor(ms / (7 * DAY)), (ms % (7 * DAY)) / (7 * DAY));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Hero title: starts half a second after it is on screen ---------- */
   const hero = document.getElementById("heroHand");
   const heroSize = Math.max(32, Math.min(86, hero.clientWidth / 9));
   hero.insertAdjacentHTML("beforeend",
     '<div class="fb" aria-hidden="true" style="color:#f6efe0;text-align:center;font-size:' + heroSize * 0.8 + 'px"><span style="--i:0">Happy One Month,</span><span style="--i:1">Grace</span></div>');
-  startVara(hero, [
+  const heroWriter = makeWriter(hero, [
     { text: "Happy One Month,", fontSize: heroSize, y: 0, fromCurrentPosition: { y: false }, duration: 2600 },
-    { text: "Grace", fontSize: heroSize * 1.45, y: heroSize * 1.2, fromCurrentPosition: { y: false }, duration: 2000, delay: 200 }
-  ], { strokeWidth: 1.6, color: "#f6efe0", textAlign: "center", autoAnimation: true, queued: true }, heroSize * 3.1);
+    { text: "Grace", fontSize: heroSize * 1.45, y: heroSize * 1.2, fromCurrentPosition: { y: false }, duration: 2000 }
+  ], { strokeWidth: 1.6, color: "#f6efe0", textAlign: "center" }, heroSize * 3.1);
+  whenSeen(hero, () => heroWriter.reach());
 
-  /* ---------- Poem: draws when scrolled into view ---------- */
+  /* ---------- Poem: starts half a second after the note's spot scrolls into view ---------- */
   const paragraphs = [
     "Grace, I used to think that you wouldn't want anything to do with me, and that I should move on.",
     "But when we actually started to connect, I could feel something different, something I hadn't felt, something I loved. You changed my life, Grace, and now I can't imagine it without you.",
@@ -384,39 +591,29 @@
   const poem = document.getElementById("poemHand");
   const heart = document.getElementById("poemHeart");
 
-  const poemIO = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return;
-    poemIO.disconnect();
+  const w = poem.clientWidth || 300;
+  const fs = Math.max(15, Math.min(28, w / 17));
+  const maxChars = Math.max(18, Math.floor(w / (fs * 0.47)));
+  const lineGap = fs * 1.7;
+  const paraGap = fs * 0.8;
 
-    const w = poem.clientWidth;
-    const fs = Math.max(15, Math.min(28, w / 17));
-    const maxChars = Math.max(18, Math.floor(w / (fs * 0.47)));
-    const lineGap = fs * 1.7;
-    const paraGap = fs * 0.8;
-
-    const texts = [], fbHtml = [];
-    let y = 0, total = 0, idx = 0;
-    paragraphs.forEach((p, pi) => {
-      const isLast = pi === paragraphs.length - 1;
-      const size = isLast ? fs * 1.3 : fs;
-      wrap(p, isLast ? 99 : maxChars).forEach((line, li) => {
-        const dur = Math.max(900, line.length * 55);
-        texts.push({ text: line, y: y, fontSize: size, fromCurrentPosition: { y: false }, duration: dur });
-        fbHtml.push('<span style="--i:' + idx++ + '"' + (li === 0 && pi > 0 ? ' class="gap"' : '') + '>' + line + '</span>');
-        y += lineGap; total += dur;
-      });
-      y += paraGap;
+  const texts = [], fbHtml = [];
+  let y = 0, idx = 0;
+  paragraphs.forEach((p, pi) => {
+    const isLast = pi === paragraphs.length - 1;
+    const size = isLast ? fs * 1.3 : fs;
+    wrap(p, isLast ? 99 : maxChars).forEach((line, li) => {
+      const dur = Math.max(900, line.length * 55);
+      texts.push({ text: line, y: y, fontSize: size, fromCurrentPosition: { y: false }, duration: dur });
+      fbHtml.push('<span style="--i:' + idx++ + '"' + (li === 0 && pi > 0 ? ' class="gap"' : '') + '>' + line + '</span>');
+      y += lineGap;
     });
-    poem.querySelector(".fb").innerHTML = fbHtml.join("");
+    y += paraGap;
+  });
+  poem.querySelector(".fb").innerHTML = fbHtml.join("");
 
-    startVara(poem, texts,
-      { strokeWidth: 1.3, color: "#1f3563", textAlign: "center", autoAnimation: true, queued: true },
-      y + fs);
-
-    const wait = poem.classList.contains("no-vara") ? 600 : total * 1.05;
-    setTimeout(() => heart.classList.add("done"), reduceMotion ? 0 : wait);
-  }, { threshold: 0.25 });
-  poemIO.observe(poem);
+  const poemWriter = makeWriter(poem, texts, { strokeWidth: 1.3, color: "#1f3563", textAlign: "center" }, y + fs);
+  whenSeen(poem, () => poemWriter.reach(() => setTimeout(() => heart.classList.add("done"), reduceMotion ? 0 : 250)), "0px 0px -10% 0px");
 })();
 </script>
 </body>
