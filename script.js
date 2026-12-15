@@ -221,19 +221,18 @@
   const hero = document.getElementById("heroHand");
   const heroSize = Math.max(32, Math.min(86, hero.clientWidth / 9));
   hero.insertAdjacentHTML("beforeend",
-    '<div class="fb" aria-hidden="true" style="color:#f6efe0;text-align:center;font-size:' + heroSize * 0.8 + 'px"><span style="--i:0">Happy One Month,</span><span style="--i:1">Grace</span></div>');
+    '<div class="fb" aria-hidden="true" style="color:#f6efe0;text-align:center;font-size:' + heroSize * 1.1 + 'px"><span style="--i:0">Dear, Grace...</span></div>');
   const heroWriter = makeWriter(hero, [
-    { text: "Happy One Month,", fontSize: heroSize, y: 0, fromCurrentPosition: { y: false }, duration: 2600 },
-    { text: "Grace", fontSize: heroSize * 1.45, y: heroSize * 1.2, fromCurrentPosition: { y: false }, duration: 2000 }
-  ], { strokeWidth: 1.6, color: "#f6efe0", textAlign: "center" }, heroSize * 3.1);
+    { text: "Dear, Grace...", fontSize: heroSize * 1.3, y: 0, fromCurrentPosition: { y: false }, duration: 3200 }
+  ], { strokeWidth: 1.6, color: "#f6efe0", textAlign: "center" }, heroSize * 2.2);
   whenSeen(hero, () => heroWriter.reach());
 
   /* ---------- Poem: starts half a second after the note's spot scrolls into view ---------- */
   const paragraphs = [
-    "Grace, I used to think that you wouldn't want anything to do with me, and that I should move on.",
-    "But when we actually started to connect, I could feel something different, something I hadn't felt, something I loved. You changed my life, Grace, and now I can't imagine it without you.",
-    "May there be infinite more days, weeks, months, and years to come like this, with us, together.",
-    "I love you, Grace."
+    "Grace, I love you more than you could ever imagine. Every time I see you, think of you, hear your voice, or look into your eyes, all I can do is smile.",
+    "You have made me genuinely the happiest I have ever been in my whole life, and I mean that. You are my favorite person in the whole world.",
+    "I love that you care about me so much. You mean everything to me.",
+    "I love you sooo much, Grace."
   ];
   const poem = document.getElementById("poemHand");
   const heart = document.getElementById("poemHeart");
