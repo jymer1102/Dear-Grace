@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<meta name="robots" content="noindex">
+<title>♥︎ Dear, Grace. ♥︎</title>
+<meta name="description" content="A little something for Grace ♥︎">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="https://dear-grace.jymer1102.com/images/favicon.png">
+
+<!-- Messaging & Social Link Preview -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dear-grace.jymer1102.com/">
+<meta property="og:title" content="♥︎ Dear, Grace. ♥︎">
+<meta property="og:description" content="A little something for Grace ♥︎">
+<meta property="og:image" content="https://dear-grace.jymer1102.com/images/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dear, Grace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="♥︎ Dear, Grace. ♥︎">
+<meta name="twitter:description" content="A little something for Grace ♥︎">
+<meta name="twitter:image" content="https://dear-grace.jymer1102.com/images/social-card.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1530;
+    --midnight: #13224a;
+    --dusty: #8fa8cf;
+    --dusty-deep: #5d7bad;
+    --cream: #f6efe0;
+    --bloom-glow: rgba(205, 180, 225, .34);
+    --blush: #e9b6c9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: linear-gradient(180deg, #0b1530 0%, #0d1a38 15%, #0f1d40 30%, #13224a 55%, #101e44 78%, #0e1a3c 100%);
+    background-color: #0e1a3c;
+    color: var(--cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+    min-height: 100vh; min-height: 100svh;
+  }
+  svg.icon { display: block; width: 100%; height: 100%; }
+  .bouquet-big { overflow: visible; }
+
+  /* ---------- floating hearts (same as the page) ---------- */
+  #hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  #hearts .fh { position: absolute; bottom: -60px; color: var(--dusty); opacity: 0; animation: floatUp linear infinite; }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(-8deg); opacity: 0; }
+    10%  { opacity: .28; }
+    50%  { transform: translateY(-55vh) translateX(18px) rotate(8deg); }
+    90%  { opacity: .2; }
+    100% { transform: translateY(-115vh) translateX(-14px) rotate(-6deg); opacity: 0; }
+  }
+
+  /* ---------- layout ---------- */
+  main {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2.5rem 1.25rem calc(3rem + env(safe-area-inset-bottom));
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 38%, rgba(93, 123, 173, .28), transparent 100%),
+      radial-gradient(ellipse 80% 28% at 50% 72%, rgba(233, 182, 201, .10), transparent 100%);
+    transition: opacity .6s ease;
+  }
+  body.leaving main { opacity: 0; }
+
+  .flowers { display: flex; align-items: flex-end; justify-content: center; gap: clamp(.5rem, 4vw, 3rem); width: 100%; max-width: 860px; }
+  .flowers .bouquet-big { width: clamp(80px, 15vw, 150px); filter: drop-shadow(0 0 18px var(--bloom-glow)); animation: sway 6s ease-in-out infinite alternate; }
+  .flowers .bouquet-big:last-child { animation-delay: -3s; }
+  @keyframes sway { from { transform: rotate(0deg) translateY(0); } to { transform: rotate(3deg) translateY(-8px); } }
+  h1 {
+    flex: 1; min-width: 0;
+    font-family: "Dancing Script", cursive; font-weight: 600;
+    font-size: clamp(2.4rem, 9vw, 3.8rem); line-height: 1.1;
+    color: var(--cream);
+    text-shadow: 0 0 28px rgba(143, 168, 207, .35);
+  }
+
+  /* ---------- the code card ---------- */
+  form { margin-top: 2.4rem; display: flex; flex-direction: column; align-items: center; }
+  label { font-style: italic; color: var(--dusty); font-size: clamp(1.1rem, 4.2vw, 1.4rem); letter-spacing: .06em; }
+  .card {
+    position: relative; margin-top: .9rem;
+    padding: 1.3rem clamp(.8rem, 4vw, 1.7rem);
+    border-radius: 22px;
+    background: rgba(19, 34, 74, .55);
+    border: 1px solid rgba(143, 168, 207, .28);
+    box-shadow: 0 0 44px rgba(93, 123, 173, .2), inset 0 1px 0 rgba(246, 239, 224, .06);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .slots { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 1.6vw, .6rem); }
+  .pair { display: flex; gap: clamp(.15rem, 1vw, .35rem); }
+  .slash { font-family: "Caveat", cursive; font-weight: 500; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1; color: var(--dusty-deep); }
+  .slot {
+    width: clamp(30px, 9.5vw, 44px); height: clamp(46px, 14vw, 64px);
+    display: grid; place-items: center;
+    border: 1.5px solid rgba(143, 168, 207, .42); border-radius: 9px;
+    background: rgba(11, 21, 48, .38);
+    font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1;
+    color: var(--cream);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .slot.has { border-color: #c9d8f0; }
+  .slot.on { border-color: var(--dusty); box-shadow: 0 0 14px rgba(143, 168, 207, .5); }
+  .slot.on:not(.has)::after { content: ""; width: 2px; height: 52%; border-radius: 1px; background: var(--dusty); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* the one real input sits invisibly on top of the boxes, so typing, paste and the numeric keypad all just work */
+  #code { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; border: 0; background: none; color: transparent; font-size: 16px; cursor: text; }
+
+  .msg { min-height: 1.6em; margin-top: 1rem; font-style: italic; font-size: clamp(1rem, 3.8vw, 1.2rem); color: var(--dusty); letter-spacing: .04em; }
+  .msg.err { color: var(--blush); }
+  .open {
+    margin-top: .7rem; padding: .35rem 1.9rem .45rem;
+    font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; color: var(--cream);
+    background: rgba(93, 123, 173, .26); border: 1px solid rgba(143, 168, 207, .5); border-radius: 999px;
+    cursor: pointer; transition: background .2s ease, opacity .2s ease;
+  }
+  .open:hover:not(:disabled) { background: rgba(93, 123, 173, .45); }
+  .open:focus-visible { outline: 2px solid var(--dusty); outline-offset: 3px; }
+  .open:disabled { opacity: .4; cursor: default; }
+
+  .shake { animation: shake .45s ease; }
+  @keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+  .busy .slot { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  noscript p { margin-top: 1.5rem; font-style: italic; color: var(--dusty); }
+
+  @media (max-width: 520px) {
+    .flowers { flex-wrap: wrap; gap: .6rem 3rem; }
+    .flowers .bouquet-big { order: 1; width: 84px; }
+    h1 { order: 2; flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flowers .bouquet-big, #hearts .fh, .busy .slot, .shake { animation: none; }
+    .slot.on:not(.has)::after { animation: none; }
+    main { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+__SYMBOLS__
+
+<div id="hearts" aria-hidden="true"></div>
+
+<main id="lock">
+  <div class="flowers">
+    <svg class="bouquet-big" viewBox="0 0 100 130" aria-hidden="true"><use href="#bouquet"/></svg>
+    <h1>Dear, Grace...</h1>
+    <svg class="bouquet-big" viewBox="0 0 100 130" aria-hidden="true"><use href="#bouquet"/></svg>
+  </div>
+
+  <form id="gate" method="post" action="#" novalidate>
+    <label for="code">Enter our day</label>
+    <div class="card" id="card">
+      <div class="slots" id="slots">
+        <div class="pair"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div>
+        <span class="slash" aria-hidden="true">/</span>
+        <div class="pair"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div>
+        <span class="slash" aria-hidden="true">/</span>
+        <div class="pair"><span class="slot" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span></div>
+        <input id="code" name="code" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6"
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" aria-describedby="msg" required>
+      </div>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <button class="open" id="open" type="submit" disabled>Open</button>
+  </form>
+  <noscript><p>This page needs JavaScript turned on to open.</p></noscript>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  /* Everything below the card is scrambled (AES-256-GCM). The only way to read it is the code. */
+  var ITER = __ITER__;
+  var PAYLOAD = "__PAYLOAD__";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var form = document.getElementById("gate"), input = document.getElementById("code"),
+      msg = document.getElementById("msg"), btn = document.getElementById("open"),
+      card = document.getElementById("card"), slots = document.querySelectorAll(".slot");
+  var busy = false, focused = false;
+
+  /* ---------- floating hearts ---------- */
+  var box = document.getElementById("hearts"), n = window.innerWidth < 640 ? 8 : 14;
+  for (var i = 0; i < n; i++) {
+    var h = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    h.setAttribute("viewBox", "0 0 24 24");
+    h.innerHTML = '<use href="#heart"/>';
+    h.classList.add("fh");
+    if (i % 3 === 0) h.style.color = "#e9b6c9";
+    var size = 10 + Math.random() * 18;
+    h.style.width = h.style.height = size + "px";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.animationDuration = 14 + Math.random() * 16 + "s";
+    h.style.animationDelay = -Math.random() * 25 + "s";
+    box.appendChild(h);
+  }
+
+  /* ---------- the boxes just mirror the one real input ---------- */
+  function render() {
+    var v = input.value;
+    slots.forEach(function (s, k) {
+      s.textContent = v.charAt(k);
+      s.classList.toggle("has", k < v.length);
+      s.classList.toggle("on", focused && !busy && k === v.length);
+    });
+    btn.disabled = busy || v.length < 6;
+  }
+  function say(text, isErr) { msg.textContent = text; msg.classList.toggle("err", !!isErr); }
+
+  /* ---------- decrypting ---------- */
+  function fromB64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); return a; }
+  function deriveKey(code, salt) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    });
+  }
+  function decrypt(key, bytes) {             // bytes = 12-byte IV, then ciphertext + auth tag
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.slice(12)).then(function (b) { return new Uint8Array(b); });
+  }
+  var MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+  var IMG = /images\/us\/([\w.\-]+\.(jpe?g|png|webp|gif))/gi;
+
+  function unlock(code) {
+    var raw = fromB64(PAYLOAD), salt = raw.slice(0, 16), rest = raw.slice(16);
+    return deriveKey(code, salt).then(function (key) {
+      return decrypt(key, rest).then(function (bytes) {            // throws if the code is wrong
+        var html = new TextDecoder().decode(bytes), names = {}, m;
+        IMG.lastIndex = 0;
+        while ((m = IMG.exec(html))) names[m[1]] = m[2].toLowerCase();
+        var urls = {};
+        return Promise.all(Object.keys(names).map(function (name) {   // photos are scrambled too; unscramble them in memory
+          return fetch("images/us/" + name + ".enc").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+            .then(function (buf) { return decrypt(key, new Uint8Array(buf)); })
+            .then(function (plain) { urls[name] = URL.createObjectURL(new Blob([plain], { type: MIME[names[name]] })); })
+            .catch(function () {});
+        })).then(function () {
+          return html.replace(IMG, function (all, name) { return urls[name] || all; });
+        });
+      });
+    });
+  }
+
+  function open(html) {
+    document.body.classList.add("leaving");
+    setTimeout(function () { document.open(); document.write(html); document.close(); }, reduceMotion ? 0 : 600);
+  }
+
+  function wrong() {
+    busy = false; form.classList.remove("busy");
+    say("That\u2019s not our day. Try again.", true);
+    input.setAttribute("aria-invalid", "true");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    setTimeout(function () { input.value = ""; render(); input.focus(); }, reduceMotion ? 0 : 450);
+  }
+
+  function submit() {
+    if (busy || input.value.length !== 6) return;
+    if (!(window.crypto && crypto.subtle)) { say("This needs a secure (https) connection to open.", true); return; }
+    busy = true; form.classList.add("busy"); say("Opening…", false); render();
+    unlock(input.value).then(open, function (err) {
+      if (err && err.name === "OperationError") wrong();
+      else { busy = false; form.classList.remove("busy"); say("Something went wrong. Reload the page and try again.", true); render(); }
+    });
+  }
+
+  input.addEventListener("input", function () {
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+    input.removeAttribute("aria-invalid");
+    if (msg.classList.contains("err")) say("", false);
+    render();
+    if (input.value.length === 6) submit();
+  });
+  input.addEventListener("focus", function () { focused = true; render(); });
+  input.addEventListener("blur", function () { focused = false; render(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); submit(); });
+  document.getElementById("lock").addEventListener("click", function () { if (!busy) input.focus(); });
+
+  render();
+  input.focus();
+})();
+</script>
+</body>
+</html>
